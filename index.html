@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Amatic+SC&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Inter:opsz@14..32&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@1,700&family=Source+Sans+3:ital@1&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/all.min.css">
+        <link rel="stylesheet" href="./css/bootstrap.min.css">
+        <link rel="stylesheet" href="./css/style.css">
+    </head>
+    <body>
+        <main class="py-2 position-relative">
+            <div class="container d-flex flex-column justify-content-center my-4">  
+                <h1 class="position-relative align-self-center py-2"> Bookmarker </h1>
+                <div class="bookmark-body d-flex flex-column justify-content-center gap-4 p-3 py-4 mt-5">
+                    <h2 class="align-self-center">
+                        <i class="fa-solid fa-bookmark"></i> 
+                        Bookmark your favorite sites
+                        <i class="fa-solid fa-bookmark"></i>
+                    </h2>
+                    <div class="site-name">
+                        <label for="bookmarkName" class="pb-2 fw-bolder">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            Site Name
+                        </label>
+                        <input oninput="validateInputData(inputsRegex.name , this)" type="text" placeholder="Bookmark Name" class="form-control" id="bookmarkName" value="">
+                    </div>
+                    <div class="site-url">
+                        <label for="bookmarkUrl" class="pb-2 fw-bolder">
+                            <i class="fa-solid fa-link"></i>
+                            Website URL
+                        </label>
+                        <input oninput="validateInputData(inputsRegex.url , this)" type="url" placeholder="Website Url" class="form-control" id="bookmarkUrl" value="">
+                    </div>
+                    <button onclick="addSiteDetails()" class="btn  btn-submit align-self-center text-white px-5"> Submit </button>
+                </div>
+                <table class="table mt-4 text-center bg-light">
+                    <thead>
+                        <tr>
+                            <th class="fw-bolder"> Index </th>
+                            <th class="fw-bolder"> Website Name </th>
+                            <th class="fw-bolder"> Visit </th>
+                            <th class="fw-bolder"> Delete </th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableContent"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <script src="./js/bootstrap.bundle.min.js"></script>
+        <script src="./js/app.js"></script>
+    </body>
+</html>
